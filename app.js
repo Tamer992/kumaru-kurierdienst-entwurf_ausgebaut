@@ -5,6 +5,13 @@
   const EN = document.documentElement.lang === "en"; // englische Fassung unter /en/
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // Leistungen: Zeile unter Zeiger oder Fokus wird aktiv und zeigt ihr Foto (CSS blendet nur bei Maus ab 980 px)
+  const svcRows = document.querySelectorAll(".svc__row");
+  svcRows.forEach((li) => {
+    const on = () => svcRows.forEach((r) => r.classList.toggle("is-on", r === li));
+    li.addEventListener("pointerenter", on);
+    li.addEventListener("focusin", on);
+  });
 
   /* ---------- Navigation ---------- */
   const navBtns = [...document.querySelectorAll(".nav__btn")];

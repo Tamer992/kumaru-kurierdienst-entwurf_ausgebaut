@@ -204,26 +204,28 @@ body.menu-open { overflow: hidden; }
 .svc__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 32px; }
 .svc__head h2 { max-width: 18ch; }
 .svc__head .link { margin-bottom: 6px; }
-.svc__grid { margin-top: clamp(28px, 4vw, 48px); display: grid; gap: 12px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .svc__grid { grid-template-columns: 1fr 1fr; } .svc__t--a { grid-column: 1 / -1; } }
-@media (min-width: 980px) {
-  .svc__grid { grid-template-columns: repeat(12, 1fr); gap: 14px; }
-  .svc__t--a { grid-column: span 7; } .svc__t--b { grid-column: span 5; }
-  .svc__t--c { grid-column: span 5; } .svc__t--d { grid-column: span 4; } .svc__t--e { grid-column: span 3; }
-  .svc__t--f { grid-column: span 5; } .svc__t--g { grid-column: span 7; }
-}
-.svc__t a { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 100%; min-height: 300px; border-radius: var(--r-m); overflow: hidden; background: #0b1017; color: #fff; text-decoration: none; transition: transform 200ms var(--ease); }
-@media (min-width: 980px) { .svc__t a { min-height: 340px; } .svc__t--a a, .svc__t--b a { min-height: min(480px, 56dvh); } }
-.svc__t img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
-.svc__t a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(11, 16, 23, 0.9) 0%, rgba(11, 16, 23, 0.45) 42%, rgba(11, 16, 23, 0) 72%); }
-.svc__b { display: grid; gap: 6px; padding: clamp(20px, 2.4vw, 32px); }
-.svc__b b { display: block; text-wrap: balance; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.15; letter-spacing: -0.02em; }
-.svc__b b::after { content: ""; display: inline-block; vertical-align: 0.18em; margin-left: 12px; width: 8px; height: 8px; border-right: 2px solid #ff7b7b; border-top: 2px solid #ff7b7b; transform: rotate(45deg); transition: transform 280ms var(--ease); }
-.svc__b > span { color: rgba(255, 255, 255, 0.84); font-size: 0.9875rem; line-height: 1.45; max-width: 38ch; }
-.svc__t a:active { transform: scale(0.99); }
-@media (hover: hover) and (pointer: fine) {
-  .svc__t a:hover img { transform: scale(1.04); }
-  .svc__t a:hover .svc__b b::after { transform: translateX(5px) rotate(45deg); }
+/* Leistungen: Liste links, Foto der aktiven Leistung rechts (nur mit Maus). Touch und Handy: Zeilen mit kleinem Bild. */
+.svc__grid { margin-top: clamp(28px, 4vw, 48px); }
+.svc__list { margin: 0; padding: 0; list-style: none; }
+.svc__row { border-top: 1px solid var(--line); }
+.svc__row:last-child { border-bottom: 1px solid var(--line); }
+.svc__row::before { content: ""; display: block; height: 2px; margin-top: -1px; margin-bottom: -1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
+.svc__row a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px; padding: 18px 0; color: var(--ink); text-decoration: none; transition: transform 160ms var(--ease); }
+.svc__row a:active { transform: scale(0.99); }
+.svc__txt { display: grid; gap: 4px; }
+.svc__txt b { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.svc__txt b::after { content: ""; display: inline-block; vertical-align: 0.16em; margin-left: 12px; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); transform: rotate(45deg); transition: transform 280ms var(--ease); }
+.svc__txt > span { color: var(--muted); font-size: 0.9875rem; line-height: 1.45; max-width: 46ch; }
+.svc__img { display: block; width: clamp(88px, 22vw, 132px); aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 12px; }
+@media (min-width: 980px) and (hover: hover) and (pointer: fine) {
+  .svc__grid { --g: clamp(40px, 5vw, 96px); position: relative; }
+  .svc__list { width: calc((100% - var(--g)) * 5 / 12); }
+  .svc__row a { display: block; padding: 22px 0; }
+  .svc__row.is-on::before { transform: scaleX(1); }
+  .svc__row.is-on .svc__txt b::after { transform: translateX(5px) rotate(45deg); }
+  /* Alle Fotos liegen übereinander in der rechten Spalte (bezogen auf .svc__grid), nur das aktive ist sichtbar und anklickbar. */
+  .svc__img { position: absolute; top: 0; right: 0; left: auto; width: calc((100% - var(--g)) * 7 / 12); height: 100%; aspect-ratio: auto; border-radius: var(--r-m); opacity: 0; transform: scale(1.03); pointer-events: none; transition: opacity 500ms ease, transform 900ms var(--ease); }
+  .svc__row.is-on .svc__img { opacity: 1; transform: none; pointer-events: auto; }
 }
 
 /* ---------- Fahrzeuge ---------- */
@@ -446,7 +448,8 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ln > span, .quick, .hero__tel, .veh__img img { animation: none; }
-  .svc__t img, .svc__t a { transition: none; }
+  .svc__row::before, .svc__row a, .svc__txt b::after { transition: none; }
+  .svc__img { transform: none !important; }
   .odo .d > span { transition: none; }
   .logos li { clip-path: none; transform: none; transition: none; }
   .logos ul::before { transform: none; transition: none; }
